@@ -35,13 +35,14 @@
 - [x] **CPU 变频与电源管理**：`SSDT-PLUG-DRTNIA` + `VirtualSMC` / `SMCProcessor` / `SMCSuperIO`
 - [x] **RX 6600 XT 显卡加速与传感**：Metal 3、多分辨率 HiDPI、120Hz 高刷、`RadeonSensor` + `SMCRadeonGPU`
 - [x] **有线千兆网络**：Intel I219-V 正常
-- [x] **原生苹果生态（无线 / 蓝牙）**：Wi-Fi 5GHz、蓝牙、隔空投送（AirDrop）、连续互通相机、接力（Handoff）、Apple Watch 自动解锁均支持
+- [x] **原生苹果生态（无线 / 蓝牙）**：Wi-Fi 5GHz、蓝牙、隔空投送（AirDrop）、连续互通相机、接力（Handoff）均支持
 - [x] **板载 3.5mm 音频输入输出**：`AppleALC` (`alcid=3`) 正常
 - [x] **USB 端口**：已通过 USBToolBox 完成定制（建议更换机箱/扩展卡后按自己主板口重新映射）
 - [x] **RTC 修复**：`RTCMemoryFixup` + `rtcfx_exclude=80-AB`，解决华硕 Z490 睡眠/重启 BIOS 报错
 
 ### 注意事项 (Notes)
 - **Broadcom 无线网卡（macOS 14 Sonoma / 15 Sequoia）**：本配置已包含 `AMFIPass`、`IOSkywalkFamily`、`IO80211FamilyLegacy` 及 `csr-active-config = 03080000`，安装/升级系统后需运行 [OpenCore Legacy Patcher (OCLP)](https://github.com/dortania/OpenCore-Legacy-Patcher) 打一次 **Root Patch** 即可恢复原生博通 Wi-Fi。
+- **Apple Watch 原生自动解锁（已知限制）**：在 macOS 15 Sequoia + OCLP 博通根补丁环境下，系统设置中开关虽可打开，但因缺少 T2 / Apple Silicon 安全隔区认证密钥及旧版驱动限制，锁屏时无法实际完成测距解锁。如需蓝牙靠近自动解锁，可使用第三方开源工具（如 `BLEUnlock`）。
 - **Apple Music 无损 / DRM 播放**：如在 `iMac20,1` + 核显/独显环境下遇到 Apple Music 卡在 `0:00`（FairPlay DRM 报错），可在终端执行：
   ```bash
   defaults write com.apple.AppleGVA gvaForceAMDKE -boolean yes
